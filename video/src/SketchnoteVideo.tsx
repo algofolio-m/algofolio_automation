@@ -132,7 +132,6 @@ export const SketchnoteVideo: React.FC<VideoProps> = ({ format, visual, hook, ma
   const { fps } = useVideoConfig();
 
   const progressPct = Math.min(100, (frame / Math.max(1, durationInFrames)) * 100);
-  const liveDotOpacity = 0.35 + Math.abs(Math.sin(frame * 0.16)) * 0.65;
   const underlineDraw = interpolate(frame, [10, 42], [460, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const hookWords = hook.split(" ");
 
@@ -151,10 +150,6 @@ export const SketchnoteVideo: React.FC<VideoProps> = ({ format, visual, hook, ma
       {/* Top Header with Pulsing Market Indicator */}
       <div style={{ position: "absolute", top: 44, left: 56, right: 56, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -0.5 }}>algofolio.</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 23, padding: "8px 18px", border: "3px solid #0E3B26", borderRadius: 12, backgroundColor: "#F9F6EC" }}>
-          <div style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#2A9D8F", opacity: liveDotOpacity }} />
-          <span>{marketBadge}</span>
-        </div>
       </div>
 
       {/* Kinetic Word-by-Word Hook Banner + Hand-Drawn Squiggle Underline */}
