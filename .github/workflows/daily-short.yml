@@ -38,9 +38,14 @@ jobs:
         run: python scripts/upload_youtube.py --format short
       - name: Save updated topic history
         run: |
+          cp data/history.json /tmp/local_history.json
           git config user.name "algofolio-bot"
-          git config user.email "bot@algofolio.local"
-          git add data/history.json
-          git commit -m "chore: mark Short topic as published" || exit 0
-          git pull --rebase origin main
-          git push
+          git config user.email "bot@algofolio.in"
+          for i in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python -c 'import json; r=json.load(open("data/history.json")); l=json.load(open("/tmp/local_history.json")); [r.__setitem__(k, list(dict.fromkeys(r.get(k,[])+v)) if isinstance(v,list) else v) for k,v in l.items()]; json.dump(r, open("data/history.json","w"), indent=2)'
+            git add data/history.json
+            git diff --cached --quiet || git commit -m "chore: mark topic as published"
+            git push && break || sleep 2
+          done
