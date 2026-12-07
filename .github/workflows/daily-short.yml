@@ -24,6 +24,9 @@ jobs:
       - name: Render Short
         working-directory: video
         run: npx remotion render src/index.ts ShortVideo ../out/raw.mp4 --props=./props.json --concurrency=2
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Master audio (-14 LUFS)
         run: ffmpeg -y -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k out/final.mp4
       - name: Upload & schedule on YouTube
