@@ -27,7 +27,7 @@ def upload_video(video_path: str, props_path: str, fmt: str):
     if creds.expired and creds.refresh_token:
         creds.refresh(Request())
 
-    with open(props_path) as f:
+    with open(props_path, encoding="utf-8") as f:
         meta = json.load(f)["meta"]
 
     youtube = build("youtube", "v3", credentials=creds)
@@ -48,7 +48,7 @@ def upload_video(video_path: str, props_path: str, fmt: str):
 
     media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
     response = youtube.videos().insert(part="snippet,status", body=body, media_body=media).execute()
-    print(f"Uploaded Video ID {response['id']} — scheduled for {publish_at}")
+    print(f"Uploaded Video ID {response['id']} â€” scheduled for {publish_at}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

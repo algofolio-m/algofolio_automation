@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import json
 import os
+import time
 import edge_tts
 from google import genai
 from mutagen.mp3 import MP3
@@ -13,21 +14,21 @@ DISCLAIMER = (
 )
 
 def pick_next_topic(fmt: str) -> dict:
-    with open("data/topics.json") as f:
+    with open("data/topics.json", encoding="utf-8") as f:
         topics = json.load(f)[fmt]
-    with open("data/history.json") as f:
+    with open("data/history.json", encoding="utf-8") as f:
         history = json.load(f)
 
     for t in topics:
         if t["id"] not in history["used_ids"]:
             history["used_ids"].append(t["id"])
-            with open("data/history.json", "w") as hf:
+            with open("data/history.json", "w", encoding="utf-8") as hf:
                 json.dump(history, hf, indent=2)
             return t
 
     history["used_ids"] = [i for i in history["used_ids"] if not i.startswith(fmt[0].upper())]
     history["used_ids"].append(topics[0]["id"])
-    with open("data/history.json", "w") as hf:
+    with open("data/history.json", "w", encoding="utf-8") as hf:
         json.dump(history, hf, indent=2)
     return topics[0]
 
@@ -58,12 +59,30 @@ Rules:
   ]
 }}
 """
-    resp = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config={"response_mime_type": "application/json"},
-    )
-    return json.loads(resp.text)
+    models = [
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
+    ]
+    last_err = None
+    for model_name in models:
+        try:
+            print(f"Trying Gemini model: {model_name}...")
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config={"response_mime_type": "application/json"},
+            )
+            print(f"Success with {model_name}")
+            return json.loads(resp.text)
+        except Exception as e:
+            print(f"Model {model_name} busy/failed ({e}). Switching to next model...")
+            last_err = e
+            time.sleep(2)
+
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 async def build_assets(fmt: str):
     topic = pick_next_topic(fmt)
@@ -113,7 +132,7 @@ async def build_assets(fmt: str):
         },
     }
 
-    with open("video/props.json", "w") as f:
+    with open("video/props.json", "w", encoding="utf-8") as f:
         json.dump(props, f, indent=2)
     print(f"Prepared {fmt} video: {total_frames / fps:.1f}s across {len(sections_out)} sections.")
 

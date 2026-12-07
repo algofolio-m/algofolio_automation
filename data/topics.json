@@ -9,8 +9,8 @@
     { "id": "L7", "pillar": "Case Study", "title": "Analyzing How a Simple Moving Average Crossover Performed Over 10 Years", "visual": "historical_sma", "min_lag_days": 31 }
   ],
   "short": [
-    { "id": "S1", "pillar": "Hook", "title": "3 reasons manual traders miss their exit—and how automation fixes it", "visual": "three_cards" },
-    { "id": "S2", "pillar": "Myth-Busting", "title": "Algo trading isn’t a money-printing machine—here’s what it actually does", "visual": "myth_vs_fact" },
+    { "id": "S1", "pillar": "Hook", "title": "3 reasons manual traders miss their exitâ€”and how automation fixes it", "visual": "three_cards" },
+    { "id": "S2", "pillar": "Myth-Busting", "title": "Algo trading isnâ€™t a money-printing machineâ€”hereâ€™s what it actually does", "visual": "myth_vs_fact" },
     { "id": "S3", "pillar": "Feature", "title": "How to set a daily loss limit in 3 clicks on Algofolio", "visual": "ui_steps" },
     { "id": "S4", "pillar": "Concept", "title": "What is Slippage in Algo Trading?", "visual": "orderbook_sketch" },
     { "id": "S5", "pillar": "Concept", "title": "Backtesting vs. Forward Testing (Paper Trading)", "visual": "split_screen" },
