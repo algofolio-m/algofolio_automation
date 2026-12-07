@@ -1,0 +1,39 @@
+name: Daily YouTube Short
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  build-short:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -r scripts/requirements.txt
+      - run: npm ci
+        working-directory: video
+      - name: Generate script & voiceover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_content.py --format short
+      - name: Render Short
+        working-directory: video
+        run: npx remotion render src/index.ts ShortVideo ../out/raw.mp4 --props=./props.json --concurrency=2
+      - name: Master audio (-14 LUFS)
+        run: ffmpeg -y -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k out/final.mp4
+      - name: Upload & schedule on YouTube
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+        run: python scripts/upload_youtube.py --format short
+      - name: Save updated topic history
+        run: |
+          git config user.name "algofolio-bot"
+          git config user.email "bot@algofolio.local"
+          git add data/history.json
+          git commit -m "chore: mark Short topic as published" || exit 0
+          git push

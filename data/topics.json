@@ -1,0 +1,20 @@
+{
+  "long": [
+    { "id": "L1", "pillar": "Walkthrough", "title": "How to Automate Your First Trading Rule on Algofolio (Step-by-Step)", "visual": "ui_flow" },
+    { "id": "L2", "pillar": "Educational", "title": "Manual Trading vs. Algorithmic Execution: Why Emotion Costs Money", "visual": "comparison_sketch" },
+    { "id": "L3", "pillar": "Technical", "title": "How to Backtest a Strategy Properly (And Avoid Overfitting)", "visual": "equity_curve" },
+    { "id": "L4", "pillar": "Risk", "title": "Setting Automated Stop-Losses, Trailing Stops, and Max Daily Loss Limits", "visual": "risk_ladder" },
+    { "id": "L5", "pillar": "Portfolio", "title": "What is Automated Portfolio Rebalancing and How Does It Work?", "visual": "pie_rebalance" },
+    { "id": "L6", "pillar": "Compliance", "title": "Understanding Broker APIs, Static IPs, and Algo Security in India", "visual": "architecture_diagram" },
+    { "id": "L7", "pillar": "Case Study", "title": "Analyzing How a Simple Moving Average Crossover Performed Over 10 Years", "visual": "historical_sma", "min_lag_days": 31 }
+  ],
+  "short": [
+    { "id": "S1", "pillar": "Hook", "title": "3 reasons manual traders miss their exit—and how automation fixes it", "visual": "three_cards" },
+    { "id": "S2", "pillar": "Myth-Busting", "title": "Algo trading isn’t a money-printing machine—here’s what it actually does", "visual": "myth_vs_fact" },
+    { "id": "S3", "pillar": "Feature", "title": "How to set a daily loss limit in 3 clicks on Algofolio", "visual": "ui_steps" },
+    { "id": "S4", "pillar": "Concept", "title": "What is Slippage in Algo Trading?", "visual": "orderbook_sketch" },
+    { "id": "S5", "pillar": "Concept", "title": "Backtesting vs. Forward Testing (Paper Trading)", "visual": "split_screen" },
+    { "id": "S6", "pillar": "Behind the Scenes", "title": "How our system executes orders in milliseconds when market volatility spikes", "visual": "latency_bar" },
+    { "id": "S7", "pillar": "Psychology", "title": "Revenge trading vs. Rule-based execution", "visual": "emotion_chart" }
+  ]
+}

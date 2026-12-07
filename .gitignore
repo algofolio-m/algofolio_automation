@@ -1,0 +1,8 @@
+client_secret.json
+token.json
+out/
+video/node_modules/
+video/public/voiceover*.mp3
+video/props.json
+__pycache__/
+.env
