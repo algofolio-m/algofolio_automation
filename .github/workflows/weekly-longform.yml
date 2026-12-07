@@ -5,6 +5,9 @@ on:
     - cron: "30 2 * * 0,3"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-longform:
     runs-on: ubuntu-latest
@@ -40,4 +43,5 @@ jobs:
           git config user.email "bot@algofolio.local"
           git add data/history.json
           git commit -m "chore: mark Long-Form topic as published" || exit 0
+          git pull --rebase origin main
           git push

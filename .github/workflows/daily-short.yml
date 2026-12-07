@@ -5,6 +5,9 @@ on:
     - cron: "0 11 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-short:
     runs-on: ubuntu-latest
@@ -39,4 +42,5 @@ jobs:
           git config user.email "bot@algofolio.local"
           git add data/history.json
           git commit -m "chore: mark Short topic as published" || exit 0
+          git pull --rebase origin main
           git push
